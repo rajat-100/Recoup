@@ -56,8 +56,7 @@ def build_record(case: dict, truth_rec: dict, policy, cfg: HarnessConfig, seed: 
     }
     rec["narration"] = narrate(rec)
     return rec
-
-
+    
 def narrate(rec: dict) -> str:
     """Deterministic plain-English audit note. Same record in -> same text out."""
     top_cause, p = next(iter(rec["cause_posterior"].items()))
@@ -107,7 +106,6 @@ def narrate(rec: dict) -> str:
         lines.append(f"({o['blocked_actions']} action(s) rescheduled or dropped by the constraint filter.)")
     return " ".join(lines)
 
-
 # --- persistence -------------------------------------------------------------
 def write_jsonl(records: list[dict], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -127,7 +125,6 @@ CREATE TABLE IF NOT EXISTS decisions (
     true_cause TEXT, narration TEXT, record_json TEXT
 );
 """
-
 
 def write_sqlite(records: list[dict], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
